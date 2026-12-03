@@ -189,6 +189,9 @@ td[rowspan]{font-weight:700;border-right:1px solid var(--line)}
 .algo h3{margin:0}
 .algo p{margin:6px 0}
 .algo code{padding:1px 5px;border-radius:4px;background:#efe8dc;font-size:13px}
+.maze-head{margin-top:44px}
+.maze-note{margin-top:14px}
+.maze-tip{margin-top:14px;font-size:15px}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px;padding:24px;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--line)}
 .sim h3{margin:0}
 .sim-mode{display:flex;gap:8px;margin:14px 0}
@@ -1023,7 +1026,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:20p
         <p class="sc-track"><b>Pist:</b> 3 × 3 hücreli labirent; hücre ve koridor yaklaşık 30 cm, duvarlar en az 10 cm yüksek.</p>
         <p class="sc-base"><b>Dayandığı uygulamalar:</b> 1, 8, 9</p>
         <ul class="score"><li>Çıkışa ulaşmak <b>+20</b></li><li>3 dakikanın altında <b>+10</b></li><li>Her duvar çarpması <b>−3</b></li></ul>
-        <p class="ex-more"><b>Düşün:</b> sol el kuralı her labirentte çıkışı bulur mu? Ortada bir "ada" duvar olursa ne olur?</p>
+        <p class="ex-more"><b>Düşün:</b> sol el kuralı her labirentte çıkışı bulur mu? Ortada bir "ada" duvar olursa ne olur? Cevap ve başka yöntemler aşağıda: <a href="#labirent">Labirent nasıl çözülür?</a></p>
         <div class="blocks"><p class="blocks-h">mBlock blok akışı</p><ol class="bk"><li><span class="b ev">when Arduino Uno starts up</span></li><li><span class="b mo">L298N Tanımla MOTOR1 ENA: 5 IN1: 7 IN2: 8 – MOTOR2 ENB: 6 IN3: 9 IN4: 10</span></li><li><span class="b pn">servo pin 13 açı 90</span></li><li><span class="b ct">3 saniye bekle</span></li><li><span class="b ct">sürekli tekrarla</span><ol class="bk in"><li><span class="b pn">servo pin 13 açı 150</span></li><li><span class="b ct">0,4 saniye bekle</span></li><li><span class="b va">sol değişkenini <span class="b se in-b">mesafe algılayıcı 11 trig pin 12 echo pin</span> yap</span></li><li><span class="b pn">servo pin 13 açı 90</span></li><li><span class="b ct">0,4 saniye bekle</span></li><li><span class="b va">on değişkenini <span class="b se in-b">mesafe algılayıcı 11 trig pin 12 echo pin</span> yap</span></li><li><span class="b pn">servo pin 13 açı 30</span></li><li><span class="b ct">0,4 saniye bekle</span></li><li><span class="b va">sag değişkenini <span class="b se in-b">mesafe algılayıcı 11 trig pin 12 echo pin</span> yap</span></li><li><span class="b pn">servo pin 13 açı 90</span></li><li><span class="b ct">eğer ⟨sol &gt; 25⟩ ise</span><ol class="bk in"><li><span class="b my">sola dön</span></li><li><span class="b my">hücre ilerle</span></li></ol></li><li><span class="b ct">değilse</span><ol class="bk in"><li><span class="b ct">eğer ⟨on &gt; 25⟩ ise</span><ol class="bk in"><li><span class="b my">hücre ilerle</span></li></ol></li><li><span class="b ct">değilse</span><ol class="bk in"><li><span class="b ct">eğer ⟨sag &gt; 25⟩ ise</span><ol class="bk in"><li><span class="b my">sağa dön</span></li><li><span class="b my">hücre ilerle</span></li></ol></li><li><span class="b ct">değilse</span><ol class="bk in"><li><span class="b my">sağa dön</span></li><li><span class="b my">sağa dön</span></li></ol></li></ol></li></ol></li></ol></li></ol><p class="muted blocks-note">Bloklarım'da üç blok tanımlayın: <b>sola dön</b> (Motor1 geri, Motor2 ileri, DONUS bekle, durdur), <b>sağa dön</b> (tersi) ve <b>hücre ilerle</b> (iki motor ileri, HÜCRE süresi kadar bekle, durdur; örnek 0,7 saniye). Ölçüm 0 geliyorsa o yönü açık sayın.</p></div>
         <label class="check done-check"><input type="checkbox" data-k="s5"><span>Tamamladık</span></label>
       </article>
@@ -1050,6 +1053,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:20p
       </article>
 
     </div>
+
+    <div class="sh maze-head" id="labirent">
+      <h3>Labirent nasıl çözülür?</h3>
+      <p>Labirentte robot haritayı bilmez; her kavşakta "şimdi nereye?" diye karar verir. Bu kararı veren kurala <b>algoritma</b> denir. Aşağıda kolaydan zora dört yol var. S5'teki robotumuz birincisini kullanıyor.</p>
+    </div>
+
+    <div class="algo-cards">
+      <article class="algo"><h3>1 · Sol el kuralı</h3><p class="muted">S5'te kullandığımız</p><p>Gözünüz kapalı bir labirentte olduğunuzu düşünün. Sol elinizi duvara koyun ve hiç kaldırmadan yürüyün. Sırayla sorun: <b>solum açık mı? → önüm açık mı? → sağım açık mı? → hiçbiri değilse geri dön.</b></p><p><b>İyi yanı:</b> hafıza gerekmez, kodu kısa.</p><p><b>Zayıf yanı:</b> en kısa yolu bulmaz; bazen bütün labirenti dolaşır.</p></article>
+      <article class="algo"><h3>2 · Sağ el kuralı</h3><p class="muted">Sol elin aynadaki hâli</p><p>Bu kez sağ el duvarda. Sıra: <b>sağ → ön → sol → geri.</b> Kodda yalnız "sol" ile "sağ"ın yerini değiştirirsiniz.</p><p><b>İyi yanı:</b> aynı kolaylık. Bazı labirentlerde sol elden çok daha kısa sürer.</p><p><b>Deneyin:</b> aynı labirentte iki kuralı da çalıştırıp süre tutun. Hangisi kazandı, neden?</p></article>
+      <article class="algo"><h3>3 · İz bırak (Trémaux)</h3><p class="muted">Masaldaki ekmek kırıntıları gibi</p><p>Robot her koridordan geçtiğinde oraya bir iz bırakır (gerçekte değil, hafızasında). Kavşakta önce <b>hiç izi olmayan</b> yolu seçer. Çıkmaza girerse geri döner. <b>İki kez iz olan yola bir daha girmez.</b></p><p><b>İyi yanı:</b> her labirentte çıkışı bulur, adada sıkışmaz.</p><p><b>Zayıf yanı:</b> robot hangi kavşakta hangi yola girdiğini hatırlamalı; kodu daha uzun.</p></article>
+    </div>
+
+    <div class="note maze-note">
+      <b>"Ada" sorusunun cevabı</b>
+      Çıkış dış duvardaysa sol el (ya da sağ el) kuralı çıkışı <b>her zaman</b> bulur; ortada ada olsa bile robot dış duvarı izler, adaya hiç uğramaz. Ama hedef labirentin <b>ortasındaysa</b> ya da robot bir adanın yanından başlarsa, adanın çevresinde sonsuza kadar dönebilir. O zaman iz bırak yöntemi gerekir.
+    </div>
+    <div class="note maze-note">
+      <b>4 · Sayı dalgası (flood fill): büyüklerin yöntemi</b>
+      Çıkışa su döktüğünüzü düşünün. Su her adımda bir hücre yayılır: çıkışın yanındaki hücrelere 1, onların yanına 2, sonra 3 yazılır. Robot hep <b>daha küçük sayılı</b> komşu hücreye gider ve en kısa yolu bulur. Mikrofare yarışmalarında bu kullanılır. Robotun labirenti önce gezip haritasını çıkarması gerekir; 3 × 3'lük labirentimiz için fazla, ama fikrini bilmek jüriye anlatırken işe yarar.
+    </div>
+    <p class="muted maze-tip"><b>Yarışmada hangisi?</b> Önce sol el kuralını çalıştırın; en kolayı ve küçük labirentte yeter. Robot aynı yerden üçüncü kez geçiyorsa (bir sayaçla sayın) adaya takılmıştır: robotu dış duvarın yanından yeniden başlatın ya da iz bırak yöntemini deneyin.</p>
   </div>
 </section>
 
